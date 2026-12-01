@@ -45,7 +45,7 @@
 		"bluebird"
 	],
 	"dependencies": {
-		"yocto-queue": "^1.2.1"
+		"yocto-queue": "^1.2.2"
 	},
 	"devDependencies": {
 		"ava": "^6.4.1",
