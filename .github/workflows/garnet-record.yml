@@ -30,6 +30,8 @@ jobs:
           node-version: 24
       - name: Install dependencies
         run: npm install
+      - name: Record a harmless demo request
+        run: curl --fail --silent --show-error --max-time 10 --output /dev/null https://example.com/
       - name: Let sensor settle
         if: always()
         run: sleep 30
