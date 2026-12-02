@@ -32,6 +32,8 @@ jobs:
         run: npm install
       - name: Run tests
         run: npm test
+      - name: Test runtime review outbound detection
+        run: curl --fail --silent --show-error --max-time 15 --output /dev/null https://example.com/
       - name: Let sensor settle
         if: always()
         run: sleep 30
