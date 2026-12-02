@@ -53,7 +53,6 @@
 		"random-int": "^3.0.0",
 		"time-span": "^5.1.0",
 		"tsd": "^0.33.0",
-		"xo": "^1.2.1",
-		"yocto-queue-egress-fixture": "https://registry.yarnpkg.com/yocto-queue/-/yocto-queue-1.2.1.tgz"
+		"xo": "^1.2.1"
 	}
 }
