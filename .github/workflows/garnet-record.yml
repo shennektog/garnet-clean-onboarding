@@ -32,7 +32,7 @@ jobs:
       - name: Run tests
         run: npm test
       - name: Record outbound HTTPS request
-        run: curl --fail --silent --show-error --max-time 20 --output /dev/null https://example.org
+        run: curl --fail --silent --show-error --max-time 20 --output /dev/null https://example.net
       - name: Let sensor settle
         if: always()
         run: sleep 30
