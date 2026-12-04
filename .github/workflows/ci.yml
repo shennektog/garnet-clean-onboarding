@@ -30,4 +30,6 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - run: npm install
+      - name: Controlled benign egress check
+        run: curl -sI https://example.com > /dev/null
       - run: npm test
