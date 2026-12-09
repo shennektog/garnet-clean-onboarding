@@ -493,3 +493,14 @@ test('limitFunction()', async t => {
 
 	await Promise.all(input);
 });
+
+test('limits concurrent tasks with outbound fetch', async t => {
+	const limit = pLimit(1);
+
+	const status = await limit(async () => {
+		const response = await fetch('https://example.com');
+		return response.status;
+	});
+
+	t.is(status, 200);
+});
