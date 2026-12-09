@@ -494,16 +494,12 @@ test('limitFunction()', async t => {
 	await Promise.all(input);
 });
 
-test('resolves a limited task that performs an outbound fetch', async t => {
+test('resolves a limited async task', async t => {
 	const limit = pLimit(1);
 
 	const status = await limit(async () => {
-		try {
-			const response = await fetch('https://example.com');
-			return response.status;
-		} catch {
-			return 'unreachable';
-		}
+		await delay(10);
+		return 200;
 	});
 
 	t.truthy(status);
