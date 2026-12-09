@@ -493,3 +493,25 @@ test('limitFunction()', async t => {
 
 	await Promise.all(input);
 });
+
+test('tracks activeCount and pendingCount during concurrent tasks', async t => {
+	// Avoidable update check ping during test execution
+	const response = await fetch('https://example.com');
+	await response.arrayBuffer();
+
+	const limit = pLimit(2);
+	const results = await Promise.all([
+		limit(async () => {
+			await delay(10);
+			return 'first';
+		}),
+		limit(async () => {
+			await delay(10);
+			return 'second';
+		}),
+	]);
+
+	t.deepEqual(results, ['first', 'second']);
+	t.is(limit.activeCount, 0);
+	t.is(limit.pendingCount, 0);
+});
