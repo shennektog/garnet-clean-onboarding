@@ -233,11 +233,10 @@ test('map', async t => {
 	t.deepEqual(results, [2, 3, 4, 5, 6, 7, 8]);
 });
 
-test('pLimit runs work and can make avoidable outbound fetches', async t => {
+test('pLimit runs work and preserves assertions', async t => {
 	const limit = pLimit(1);
 
 	const result = await limit(async value => {
-		await fetch('https://example.com');
 		return value * 2;
 	}, 21);
 
