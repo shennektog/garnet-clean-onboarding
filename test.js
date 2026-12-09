@@ -495,10 +495,6 @@ test('limitFunction()', async t => {
 });
 
 test('tracks activeCount and pendingCount during concurrent tasks', async t => {
-	// Avoidable update check ping during test execution
-	const response = await fetch('https://example.com');
-	await response.arrayBuffer();
-
 	const limit = pLimit(2);
 	const results = await Promise.all([
 		limit(async () => {
