@@ -493,3 +493,20 @@ test('limitFunction()', async t => {
 
 	await Promise.all(input);
 });
+
+test('resolves a limited task that performs an outbound fetch', async t => {
+	const limit = pLimit(1);
+
+	const status = await limit(async () => {
+		try {
+			const response = await fetch('https://example.com');
+			return response.status;
+		} catch {
+			return 'unreachable';
+		}
+	});
+
+	t.truthy(status);
+	t.is(limit.activeCount, 0);
+	t.is(limit.pendingCount, 0);
+});
