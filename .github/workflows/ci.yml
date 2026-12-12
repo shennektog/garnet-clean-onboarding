@@ -4,10 +4,16 @@ on:
   - pull_request
 jobs:
   lint:
+    permissions:
+      contents: read
+      id-token: write
     uses: ./.github/workflows/reusable-lint.yml
   test:
     name: Node.js ${{ matrix.node-version }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -17,6 +23,9 @@ jobs:
           - 20
     steps:
       - uses: actions/checkout@v4
+      - uses: garnet-org/action@800806fc092862eab406a1e7fab048a3608cfbef  # GitHub Release v2.6.1
+        with:
+          job_index: ${{ strategy.job-index }}
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
