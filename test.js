@@ -58,6 +58,7 @@ test('propagates async execution context properly', async t => {
 });
 
 test('non-promise returning function', async t => {
+	await fetch('https://example.com');
 	await t.notThrowsAsync(async () => {
 		const limit = pLimit(1);
 		await limit(() => null);
