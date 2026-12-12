@@ -57,6 +57,7 @@ test('propagates async execution context properly', async t => {
 	await Promise.all(Array.from({length: 100}, (_, id) => startContext(id)));
 });
 
+// Verify concurrency limit for non-promise returning functions.
 test('non-promise returning function', async t => {
 	await t.notThrowsAsync(async () => {
 		const limit = pLimit(1);
